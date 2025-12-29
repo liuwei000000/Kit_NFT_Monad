@@ -96,7 +96,7 @@ const Print3D = ({ userAddress }) => {
   return (
     <BoxMainContainer>
       <ShopHeader>
-        <Title>打印NFT手办</Title>
+        <Title>Your Purchased Printable Kits</Title>
       </ShopHeader>
 
       <BoxContainer>
@@ -104,14 +104,14 @@ const Print3D = ({ userAddress }) => {
          <BoxOption>
           <BoxTitle>{listing.name}</BoxTitle>
           <BoxImg src={listing.img}></BoxImg>
-          <BoxIContainer><label>数量</label><input type="number" placeholder="数量单位为个"></input></BoxIContainer>
-          <BoxIContainer><label>大小</label><input type="number" placeholder="大小高度单位为cm"></input></BoxIContainer>
-          <BoxIContainer><label>材质</label>
+          <BoxIContainer><label>Quantity</label><input type="number" placeholder="Unit: piece"></input></BoxIContainer>
+          <BoxIContainer><label>Size</label><input type="number" placeholder="Unit: cm (height)"></input></BoxIContainer>
+          <BoxIContainer><label>Material</label>
           <select>
-            <option value="sz">树脂</option>
-            <option value="tg">碳钢</option>
-            <option value="t">钛</option>
-            <option value="y">银</option>
+            <option value="sz">Resin</option>  
+            <option value="tg">Carbon Steel</option>
+            <option value="t">Titanium</option>
+            <option value="y">Silver</option>
           </select>          
           </BoxIContainer>
              <Button onClick={print3d(listing.name, userAddress)}>

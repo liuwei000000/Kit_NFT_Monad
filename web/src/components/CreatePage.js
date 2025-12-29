@@ -111,9 +111,9 @@ const CreatePage = ({ userAddress }) => {
                     transition={{ duration: 0.8 }}
                     className="page-header"
                 >
-                    <Title>铸造你的手办NFT</Title>
+                    <Title>Mint Your Kit NFTs</Title>
                     <p className="page-subtitle">
-                        您的源文件会被保护，购买NFT手办的用户将获得手办制作权
+                        Your source files are protected, and buyers gain manufacturing Kit rights
                     </p>
                 </motion.div>
 
@@ -130,7 +130,7 @@ const CreatePage = ({ userAddress }) => {
                             <div className="form-group">
                                 <label className="form-label">
                                     <Upload size={20} />
-                                    手办文件 (1张成品效果，1个三维源文件)
+                                    Kit 3D Files (1 product image, 1 3D source file)
                                 </label>
                                 <div
                                     {...getRootProps()}
@@ -142,10 +142,10 @@ const CreatePage = ({ userAddress }) => {
                                         <p>
                                             {isDragActive
                                                 ? '放开文件上传'
-                                                : '拖拽文件到这里，或点击选择文件'}
+                                                : 'Drag files here or click to select files'}
                                         </p>
                                         <span className="dropzone-hint">
-                                            支持图片最大100MB<br></br>支持三维STL源文件最大100MB
+                                            Maximum image size: 100MB<br></br>Maximum 3D source file size: 100MB
                                         </span>
                                     </div>
                                 </div>
@@ -192,14 +192,14 @@ const CreatePage = ({ userAddress }) => {
                             <div className="form-group">
                                 <label className="form-label">
                                     <DynamicIcon name="captions" size={20} />
-                                    手办标题 *
+                                    Kit Title *
                                 </label>
                                 <input
                                     type="text"
                                     name="title"
                                     value={formData.title}
                                     onChange={hInputChange}
-                                    placeholder="请输入手办的名字"
+                                    placeholder="Please enter the Kit's name"
                                     className="input"
                                     required
                                 />
@@ -208,13 +208,13 @@ const CreatePage = ({ userAddress }) => {
                             <div className="form-group">
                                 <label className="form-label">
                                     <FileText size={20} />
-                                    手办描述 *
+                                     Kit Description *
                                 </label>
                                 <textarea
                                     name="content"
                                     value={formData.content}
                                     onChange={hInputChange}
-                                    placeholder="请描写手办创作的原因，寓意等..."
+                                    placeholder="Please describe the creative reason, meaning, etc. of the Kit."
                                     className="input textarea"
                                     rows={8}
                                     required
@@ -224,14 +224,14 @@ const CreatePage = ({ userAddress }) => {
                            <div className="form-group">
                                 <label className="form-label">
                                     <DynamicIcon name="badge-cent" size={20} />
-                                    手办报价(MON)*
+                                    Kit Price (MON)*
                                 </label>
                                 <input
                                     type="number"
                                     name="price"
                                     value={formData.price}
                                     onChange={hInputChange}
-                                    placeholder="请输入手办的报价，单位MON"
+                                    placeholder="Please enter the Kit's price (MON*)"
                                     className="input"
                                     required
                                 /> 

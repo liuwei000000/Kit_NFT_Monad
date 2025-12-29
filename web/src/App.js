@@ -207,7 +207,7 @@ function AppContent() {
   const initializeApp = async () => {
     try {
       await web3Service.initialize();
-      
+
       // 检查是否已连接
       if (window.ethereum && window.ethereum.selectedAddress) {
         await connectWallet();
@@ -222,11 +222,11 @@ function AppContent() {
       setLoading(true);
       const address = await web3Service.connectWallet();
       setUserAddress(address);
-      
+
       // 获取余额
       const balance = await web3Service.getBalance(address);
       setUserBalance(parseFloat(balance).toFixed(4));
-      
+
     } catch (error) {
       console.error('Failed to connect wallet:', error);
       alert('连接钱包失败: ' + error.message);
@@ -239,47 +239,46 @@ function AppContent() {
     if (!address) return '';
     return `${address.slice(0, 6)}...${address.slice(-4)}`;
   };
-
   const IntroPage = () => (
     <Welcome>
-      <WelcomeTitle>手办NFT介绍及流程</WelcomeTitle>
+      <WelcomeTitle>3D打印手办NFT介绍及流程</WelcomeTitle>
       <WelcomeSubtitle>
-        在Monad区块链上交易、铸造、打印您的NFT手办
+        3D printed NFT Introduction and Process
       </WelcomeSubtitle>
       <MainImg src="/asset/lc.jpg"></MainImg>
       <MainGrid>
         <MainBox>
 
-          <BoxTitle>1.购买手办NFT</BoxTitle>
+          <BoxTitle>1.购买手办NFT<br></br>Purchase Kit NFT</BoxTitle>
           <BoxDescription>
-            🙋使用MON代币购买手办NFT<br></br>
-            🗿 您将获得手办NFT资产<br></br>
-            📦您能打印多个可调大小的实物手办<br></br>
-            🔒任何人均无法解密3D源文件<br></br>
+            🙋使用代币购买手办NFT<br></br>Use tokens to purchase Kit NFTs<br></br><br></br>
+            🗿 您将获得手办NFT资产<br></br>You will obtain the Kit NFT asset<br></br><br></br>
+            📦您能打印不同大小及材质实物手办<br></br>You can print multiple physical Kits in different sizes and materials<br></br><br></br>
+            🔒任何人均无法解密3D源文件<br></br>No one can decrypt the 3D source file<br></br><br></br>
           </BoxDescription>
         </MainBox>
-        
+
         <MainBox>
-          <BoxTitle>2.铸造手办NFT</BoxTitle>
+          <BoxTitle>2.铸造手办NFT<br></br>Mint Kit NFT</BoxTitle>
           <BoxDescription>
-            ✍绘制您的三维模型手办<br></br>
-            🛠️上传源文件铸造为手办NFT<br></br>
-            🔐NFT映射加密的三维源文件<br></br>
-            💰售卖您的铸造的手办NFT<br></br>
+            ✍绘制您的三维模型手办<br></br>As a designer, create your 3D Kit model <br></br><br></br>
+            🛠️上传源文件铸造为手办NFT<br></br>Upload source file to mint as Kit NFT<br></br><br></br>
+            🔐NFT映射加密的三维源文件<br></br>NFT maps to encrypted 3D source file<br></br><br></br>
+            💰售卖您的铸造的手办NFT<br></br>So, You can sell your minted Kit NFT<br></br><br></br>
           </BoxDescription>
         </MainBox>
-        
+
         <MainBox>
-          <BoxTitle>3.打印手办</BoxTitle>
+          <BoxTitle>3.打印手办<br></br>Print NFT Kits</BoxTitle>
           <BoxDescription>
-            🔑密级3D打印机校验用户权限<br></br>
-            ⚙️密级3D打印机获取NFT对应手办<br></br>
-            🗿 解密手办源文件并打印为实物<br></br>
-            📦 仅NFT用户拥有手办制作权
+            🔑密级3D打印机校验用户权限<br></br>Confidential 3D printer verifies user permissions<br></br><br></br>
+            ⚙️密级3D打印机获取NFT对应手办<br></br>Printer retrieves the Kit source file<br></br><br></br>
+            🗿 解密手办源文件并打印为实物<br></br>Decrypts the Kit source file and print<br></br><br></br>
+            📦 仅NFT用户拥有手办制作权<br></br>Only owners have printing rights<br></br><br></br>
           </BoxDescription>
         </MainBox>
       </MainGrid>
-      
+
 
 
     </Welcome>
@@ -290,21 +289,21 @@ function AppContent() {
       <Nav>
         <NavContainer>
           <Logo to="/">
-            👺🤞 手办NFT
+            👺🤞 3D Printed Kit NFT
           </Logo>
-          
+
           <NavLinks>
             <NavLink to="/" className={location.pathname === '/' ? 'active' : ''}>
-              首页
+              Main
             </NavLink>
             <NavLink to="/shop" className={location.pathname === '/shop' ? 'active' : ''}>
-              手办NFT市场
+              NFT Marketplace
             </NavLink>
             <NavLink to="/createNTF" className={location.pathname === '/createNTF' ? 'active' : ''}>
-              铸造手办NFT
+              Mint Kits NFT
             </NavLink>
             <NavLink to="/print3D" className={location.pathname === '/print3D' ? 'active' : ''}>
-              打印NFT手办
+              Print NFT Kits
             </NavLink>
           </NavLinks>
 
@@ -316,7 +315,7 @@ function AppContent() {
               </WalletInfo>
             ) : (
               <ConnectButton onClick={connectWallet} disabled={loading}>
-                {loading ? '连接中...' : '连接钱包'}
+                {loading ? 'Connecting...' : 'Connect Wallet'}
               </ConnectButton>
             )}
           </WalletSection>
@@ -326,42 +325,42 @@ function AppContent() {
       <MainContent>
         <Routes>
           <Route path="/" element={<IntroPage />} />
-          <Route 
-            path="/shop" 
+          <Route
+            path="/shop"
             element={
-              <NFTShop 
-                userAddress={userAddress} 
+              <NFTShop
+                userAddress={userAddress}
                 userBalance={userBalance}
               />
-            } 
+            }
           />
-          <Route 
-            path="/createNTF" 
+          <Route
+            path="/createNTF"
             element={
-              <CreatPage 
+              <CreatPage
                 userAddress={userAddress}
               />
-            } 
+            }
           />
-          <Route 
-            path="/print3D" 
+          <Route
+            path="/print3D"
             element={
-              <Print3D 
+              <Print3D
                 userAddress={userAddress}
               />
-            } 
+            }
           />
         </Routes>
       </MainContent>
 
       <Footer>
         <p>
-          手办NFT- Powered by Monad David | 
-          <a 
-            href="https://faucet.monad.xyz" 
-            target="_blank" 
+          3D Kit NFT- Powered by Monad David |
+          <a
+            href="https://faucet.monad.xyz"
+            target="_blank"
             rel="noopener noreferrer"
-            style={{color: '#60a5fa', marginLeft: '8px'}}
+            style={{ color: '#60a5fa', marginLeft: '8px' }}
           >
             获取测试代币
           </a>

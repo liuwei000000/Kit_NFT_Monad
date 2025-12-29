@@ -129,8 +129,8 @@ const NFTShop = ({ userAddress, userBalance }) => {
   return (
     <Container>
       <Header>
-        <Title>手办NFT市场</Title>
-        <Subtitle>购买手办NFT，打印您的专属手办！</Subtitle>
+        <Title>Kit NFT Marketplace</Title>
+        <Subtitle>Buy Kit NFTs, Print Your Exclusive Collectibles!</Subtitle>
       </Header>
 
       <BoxContainer>
@@ -146,8 +146,9 @@ const NFTShop = ({ userAddress, userBalance }) => {
              <Button 
                onClick={buy(listing.price)}
                disabled={ !userAddress || parseFloat(userBalance) < parseFloat(listing.price)}
+               title="Connect Wallet First"
              >
-              '购买'
+              Buy
              </Button>
           </BoxBContainer>         
         </BoxOption>
